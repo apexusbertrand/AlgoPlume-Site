@@ -1,0 +1,16 @@
+# Algoplume · site vitrine
+
+Site statique de présentation d’Algoplume (algoplume.fr), publié sur GitHub Pages depuis `site/`.
+
+## Règles
+
+1. Dépôt public : rien de confidentiel (cahier des charges, emails, données, décisions internes, chiffres non publiés, identifiants).
+2. Aucune ressource externe : pas de CDN, pas de Google Fonts, pas d’iframe, pas d’image distante. Tout est servi par le site.
+3. Aucun traceur, aucun cookie, aucune mesure d’audience. Pas de JavaScript sauf nécessité réelle ; jamais de script en ligne. Chaque page garde sa balise meta Content-Security-Policy (`default-src 'self'`, `script-src 'none'`).
+4. Polices auto-hébergées sous licence OFL, dans `site/polices/` : Literata (titres, citations) et Atkinson Hyperlegible Next (interface, texte courant).
+5. Palette, thème sombre uniquement : fond #11162E, surface #1B2347, surface haute #232D58, filets #3A4578, contours #6F78A6, texte #F2EADB, texte secondaire #B7BBD4, or #E8B04A (appuyé #CF9A38, texte #11162E dessus), erreur #FF8A80, succès #7FD4A6. Tout texte au-dessus de 5,3:1 de contraste.
+6. Images en WebP optimisé avec `srcset`, produites par `outils/images.py` ; jamais de PNG source brut dans `site/`.
+7. Textes en français simple et concret, typographie française (« », espaces fines insécables avant ; : ! ?, apostrophe ’). N’inventer aucune fonction, aucun chiffre, aucun avis, aucun prix.
+8. Les textes légaux reprennent mot pour mot ceux de l’app ; une information inconnue reste « À compléter ».
+9. Accessibilité : focus visible, textes alternatifs, titres hiérarchisés, cibles tactiles de 44 px, du mobile (390 px) au bureau (1440 px), animations coupées par `prefers-reduced-motion`.
+10. Commits en français : `LOT-<lettre>: ...` pour un travail sans story.
