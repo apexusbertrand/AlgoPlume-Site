@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self'; script-src 'sha256-fPpJzTf28FV3ysE+cpP79UdQQ+mINJ9dypcjM2vfTYQ='; connect-src https://aumvbmppqbxcbfajsbwq.supabase.co; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Supprimer mon compte · Algoplume</title>
+<meta name="description" content="Supprimer votre compte Algoplume et vos données, avec ou sans l’application.">
+<link rel="canonical" href="https://algoplume.fr/suppression-compte">
+<style>
+:root { color-scheme: dark; }
+* { box-sizing: border-box; }
+body { margin: 0; background: #11162E; color: #F2EADB;
+  font: 17px/1.6 "Atkinson Hyperlegible Next", "Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+main, header, footer { max-width: 44rem; margin: 0 auto; padding: 0 1.25rem; }
+header { padding-top: 2rem; }
+.marque { color: #E8B04A; font: italic 600 1.25rem Georgia, "Times New Roman", serif; text-decoration: none; }
+h1 { font: italic 600 2rem/1.2 Georgia, "Times New Roman", serif; margin: 1.5rem 0 0.25rem; }
+h2 { font-size: 1.15rem; margin: 2rem 0 0.5rem; }
+.version { color: #B7BBD4; margin: 0 0 1.5rem; }
+p, li { margin: 0 0 0.75rem; }
+a { color: #E8B04A; }
+a:hover, a:focus { color: #CF9A38; }
+footer { margin-top: 3rem; padding-bottom: 2rem; border-top: 1px solid #3A4578; color: #B7BBD4; font-size: 0.95rem; }
+footer nav { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; padding-top: 1rem; }
+.carte { background: #1B2347; border: 1px solid #3A4578; border-radius: 14px; padding: 1.25rem; margin: 1.5rem 0; }
+.carte h2 { margin-top: 0; }
+label { display: block; margin: 0.75rem 0 0.25rem; }
+input[type=email], input[type=password] { width: 100%; padding: 0.75rem; font: inherit; color: #F2EADB;
+  background: #11162E; border: 1px solid #6F78A6; border-radius: 12px; }
+.case { display: flex; gap: 0.75rem; align-items: flex-start; margin: 1rem 0; }
+.case input { width: 1.4rem; height: 1.4rem; margin-top: 0.15rem; flex: none; accent-color: #E8B04A; }
+button { font-family: inherit; font-weight: 700; font-size: 1rem; line-height: 1.3; min-height: 48px; padding: 0.75rem 1.25rem; margin: 1rem 0.5rem 0 0;
+  border-radius: 14px; border: 1px solid #E8B04A; cursor: pointer; }
+.principal { background: #E8B04A; color: #11162E; }
+.principal:hover { background: #CF9A38; }
+.principal:disabled { background: #2A3258; border-color: #2A3258; color: #B7BBD4; cursor: not-allowed; }
+.secondaire { background: transparent; color: #E8B04A; }
+.message { min-height: 1.6em; margin-top: 0.75rem; }
+.erreur { color: #FF8A80; }
+.succes { color: #7FD4A6; }
+:focus-visible { outline: 3px solid #E8B04A; outline-offset: 2px; }
+</style>
+</head>
+<body>
+<header><a class="marque" href="https://algoplume.fr/">Algoplume</a></header>
+<main>
+<h1>Supprimer mon compte</h1>
+<p>Cette page supprime votre compte Algoplume sans passer par l’application. Dans l’app, c’est dans Profil, « Supprimer mon compte ».</p>
+<h2>Ce qui se passe</h2>
+<ul>
+<li>Votre compte est fermé tout de suite et tous vos téléphones sont déconnectés.</li>
+<li>Pendant 30 jours, vous pouvez changer d’avis : il suffit de vous reconnecter.</li>
+<li>Ensuite, tout est effacé définitivement : profil, accords, minutes, nouvelles, notes, lectures, signalements et exports.</li>
+<li>Vos minutes sont perdues, sans remboursement.</li>
+<li>Les nouvelles écrites pendant votre accord pour la bibliothèque sont gardées, sans aucun lien avec vous.</li>
+<li>Un abonnement Google Play n’est pas résilié automatiquement : résiliez-le dans Google Play pour ne plus être prélevé.</li>
+<li><a href="https://play.google.com/store/account/subscriptions">Gérer mes abonnements Google Play</a></li>
+</ul>
+<p>Avant de partir, vous pouvez télécharger vos données : Profil, « Mes données ».</p>
+<noscript><p class="erreur">Cette page a besoin de JavaScript. Sinon, écrivez à <a href="mailto:contact@algoplume.fr">contact@algoplume.fr</a> depuis l’adresse email de votre compte.</p></noscript>
+<div id="interactif" hidden>
+<section id="connexion" class="carte" hidden aria-labelledby="titre-connexion">
+  <h2 id="titre-connexion" tabindex="-1">Connectez-vous pour confirmer</h2>
+  <form id="form-connexion">
+    <label for="email">Email</label>
+    <input id="email" type="email" autocomplete="email" required>
+    <label for="mot-de-passe">Mot de passe</label>
+    <input id="mot-de-passe" type="password" autocomplete="current-password" required>
+    <button type="submit" class="principal">Me connecter</button>
+  </form>
+  <button type="button" id="google" class="secondaire">Continuer avec Google</button>
+  <p id="message-connexion" class="message" role="status" aria-live="polite"></p>
+</section>
+<section id="compte" class="carte" hidden aria-labelledby="titre-compte">
+  <h2 id="titre-compte" tabindex="-1">Compte <span class="email-compte"></span></h2>
+  <div class="case">
+    <input id="comprendre" type="checkbox">
+    <label for="comprendre">Je comprends que mes minutes seront perdues et que mon abonnement Google Play, s’il existe, doit être résilié à part.</label>
+  </div>
+  <button type="button" id="supprimer" class="principal" disabled>Supprimer mon compte</button>
+  <button type="button" class="secondaire deconnexion">Me déconnecter</button>
+  <p id="message-compte" class="message" role="status" aria-live="polite"></p>
+</section>
+<section id="ferme" class="carte" hidden aria-labelledby="titre-ferme">
+  <h2 id="titre-ferme" tabindex="-1">Compte fermé</h2>
+  <p>Le compte <span class="email-compte"></span> sera effacé définitivement le <span id="date-effacement"></span>.</p>
+  <button type="button" id="annuler" class="principal">Garder mon compte</button>
+  <button type="button" class="secondaire deconnexion">Me déconnecter</button>
+  <p id="message-ferme" class="message" role="status" aria-live="polite"></p>
+</section>
+<section id="fin" class="carte" hidden aria-labelledby="titre-fin">
+  <h2 id="titre-fin" tabindex="-1">Compte supprimé</h2>
+  <p>Votre compte est fermé et vos téléphones sont déconnectés. Tout sera effacé le <span id="date-fin"></span>. D’ici là, reconnectez-vous pour annuler.</p>
+</section>
+</div>
+<h2>Plus accès à votre compte ?</h2>
+<p>Écrivez à <a href="mailto:contact@algoplume.fr">contact@algoplume.fr</a> depuis l’adresse email du compte. Nous traitons la demande sous un mois.</p>
+</main>
+<footer>
+  <nav aria-label="Pages légales">
+    <a href="https://algoplume.fr/cgu">Conditions générales</a>
+    <a href="https://algoplume.fr/confidentialite">Confidentialité</a>
+    <a href="https://algoplume.fr/mentions-legales">Mentions légales</a>
+    <a href="https://algoplume.fr/suppression-compte">Supprimer mon compte</a>
+  </nav>
+  <p>Algoplume, édité par APEXUS-BMT SASU.</p>
+</footer>
+<script>
+(function () {
+  "use strict";
+  var SUPABASE = "https://aumvbmppqbxcbfajsbwq.supabase.co";
+  var CLE = "sb_publishable_FbGUNcMAA2GiiN_rCToiVQ_Rv9vsuBD";
+  var RETOUR = "https://algoplume.fr/suppression-compte";
+  var jeton = null;
+  var $ = function (id) { return document.getElementById(id); };
+
+  function etape(nom, sansFocus) {
+    ["connexion", "compte", "ferme", "fin"].forEach(function (e) { $(e).hidden = e !== nom; });
+    var titre = $(nom).querySelector("h2");
+    if (titre && !sansFocus) { titre.focus(); }
+  }
+  function dire(id, texte, classe) {
+    var el = $(id);
+    el.textContent = texte || "";
+    el.className = "message" + (classe ? " " + classe : "");
+  }
+  function dateFr(iso) {
+    return new Date(iso).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" });
+  }
+  function api(chemin, methode, corps) {
+    return fetch(SUPABASE + "/functions/v1/api" + chemin, {
+      method: methode || "GET",
+      headers: { apikey: CLE, Authorization: "Bearer " + jeton, "Content-Type": "application/json" },
+      body: corps === undefined ? undefined : JSON.stringify(corps)
+    }).then(function (r) {
+      return r.json().catch(function () { return {}; }).then(function (d) { return { status: r.status, data: d }; });
+    });
+  }
+  function horsLigne() {
+    dire("message-connexion", "Connexion impossible. Vérifiez votre réseau et réessayez.", "erreur");
+  }
+  function afficherCompte() {
+    return api("/me").then(function (r) {
+      if (r.status !== 200) {
+        jeton = null;
+        etape("connexion");
+        dire("message-connexion", "Votre session a expiré. Reconnectez-vous.", "erreur");
+        return;
+      }
+      document.querySelectorAll(".email-compte").forEach(function (el) { el.textContent = r.data.email || ""; });
+      if (r.data.closure) {
+        $("date-effacement").textContent = dateFr(r.data.closure.deletion_at);
+        etape("ferme");
+      } else {
+        etape("compte");
+      }
+    });
+  }
+
+  $("form-connexion").addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    dire("message-connexion", "Connexion…");
+    fetch(SUPABASE + "/auth/v1/token?grant_type=password", {
+      method: "POST",
+      headers: { apikey: CLE, "Content-Type": "application/json" },
+      body: JSON.stringify({ email: $("email").value.trim(), password: $("mot-de-passe").value })
+    }).then(function (r) {
+      return r.json().then(function (d) {
+        if (r.ok && d.access_token) {
+          jeton = d.access_token;
+          $("mot-de-passe").value = "";
+          dire("message-connexion", "");
+          return afficherCompte();
+        }
+        var code = d.error_code || d.error;
+        dire("message-connexion", code === "email_not_confirmed"
+          ? "Confirmez d’abord votre adresse email avec le lien reçu à l’inscription."
+          : "Email ou mot de passe incorrect.", "erreur");
+      });
+    }).catch(horsLigne);
+  });
+
+  $("google").addEventListener("click", function () {
+    window.location.href = SUPABASE + "/auth/v1/authorize?provider=google&redirect_to=" + encodeURIComponent(RETOUR);
+  });
+
+  $("comprendre").addEventListener("change", function () {
+    $("supprimer").disabled = !$("comprendre").checked;
+  });
+
+  $("supprimer").addEventListener("click", function () {
+    if (!$("comprendre").checked) { return; }
+    $("supprimer").disabled = true;
+    dire("message-compte", "Suppression…");
+    api("/me/suppression", "POST", { confirmer: true }).then(function (r) {
+      if (r.status === 200) {
+        jeton = null;
+        $("date-fin").textContent = dateFr(r.data.deletion_at);
+        etape("fin");
+      } else {
+        $("supprimer").disabled = false;
+        dire("message-compte", "La suppression n’a pas abouti. Réessayez dans un instant.", "erreur");
+      }
+    }).catch(function () {
+      $("supprimer").disabled = false;
+      dire("message-compte", "Connexion impossible. Vérifiez votre réseau et réessayez.", "erreur");
+    });
+  });
+
+  $("annuler").addEventListener("click", function () {
+    dire("message-ferme", "Réouverture…");
+    api("/me/suppression/annuler", "POST").then(function (r) {
+      if (r.status === 200) {
+        dire("message-ferme", "");
+        return afficherCompte().then(function () {
+          dire("message-compte", "Votre compte est rouvert. Rien n’a été effacé.", "succes");
+        });
+      }
+      dire("message-ferme", "La réouverture n’a pas abouti. Réessayez dans un instant.", "erreur");
+    }).catch(function () {
+      dire("message-ferme", "Connexion impossible. Vérifiez votre réseau et réessayez.", "erreur");
+    });
+  });
+
+  document.querySelectorAll(".deconnexion").forEach(function (bouton) {
+    bouton.addEventListener("click", function () {
+      if (jeton) {
+        fetch(SUPABASE + "/auth/v1/logout?scope=local", {
+          method: "POST", headers: { apikey: CLE, Authorization: "Bearer " + jeton }
+        }).catch(function () {});
+      }
+      jeton = null;
+      $("comprendre").checked = false;
+      $("supprimer").disabled = true;
+      dire("message-compte", "");
+      etape("connexion");
+    });
+  });
+
+  // Retour de la connexion Google : jeton dans le fragment de l'adresse, effacé aussitôt.
+  var retour = new URLSearchParams(window.location.hash.slice(1));
+  if (window.location.hash) { history.replaceState(null, "", window.location.pathname); }
+  $("interactif").hidden = false;
+  if (retour.get("access_token")) {
+    jeton = retour.get("access_token");
+    afficherCompte().catch(horsLigne);
+  } else {
+    etape("connexion", true);
+    if (retour.get("error")) {
+      dire("message-connexion", "La connexion avec Google n’a pas abouti.", "erreur");
+    }
+  }
+})();
+</script>
+</body>
+</html>
