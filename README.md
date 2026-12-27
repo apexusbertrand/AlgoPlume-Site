@@ -2,12 +2,13 @@
 
 Site de présentation d’Algoplume, publié sur [algoplume.fr](https://algoplume.fr). Algoplume est une app mobile qui écrit à la demande une nouvelle de fiction inédite, calibrée sur un temps de lecture.
 
-C’est un site statique en HTML et CSS, sans framework, sans cookie ni traceur. Seule la page de suppression de compte, générée par l’app, contient un script.
+C’est un site statique en HTML et CSS, sans framework, sans cookie ni traceur. Seules la page de suppression de compte et celle du refus des histoires offertes, générées par l’app, contiennent un script.
 
 ## Contenu
 
 - `site/` : le site publié tel quel (pages, `css/site.css`, `images/`, `polices/`, `CNAME`).
 - `site/cgu/`, `site/confidentialite/`, `site/mentions-legales/`, `site/suppression-compte/` : les pages légales, générées par l’app et copiées sans retouche.
+- `site/offert/`, `site/offert/opposition/` : l’accueil d’un proche qui a reçu une histoire et le refus des suivantes, générés par l’app et copiés sans retouche.
 - `outils/images.py` : produit les images WebP et les favicons à partir des visuels sources, qui restent hors du dépôt.
 - `.github/workflows/deploy-pages.yml` : publication sur GitHub Pages à chaque push sur `main`.
 

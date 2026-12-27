@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self'; script-src 'sha256-k6gFMTDRhiigArgtIKwnt51IrmjhbvGqNcNYcD4j7Tc='; connect-src https://aumvbmppqbxcbfajsbwq.supabase.co; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Ne plus recevoir d’histoires offertes · Algoplume</title>
+<meta name="description" content="Refuser les histoires offertes par email par des lecteurs d’Algoplume.">
+<link rel="canonical" href="https://algoplume.fr/offert/opposition">
+<style>
+:root { color-scheme: dark; }
+* { box-sizing: border-box; }
+body { margin: 0; background: #11162E; color: #F2EADB;
+  font: 17px/1.6 "Atkinson Hyperlegible Next", "Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+main, header, footer { max-width: 44rem; margin: 0 auto; padding: 0 1.25rem; }
+header { padding-top: 2rem; }
+.marque { color: #E8B04A; font: italic 600 1.25rem Georgia, "Times New Roman", serif; text-decoration: none; }
+h1 { font: italic 600 2rem/1.2 Georgia, "Times New Roman", serif; margin: 1.5rem 0 0.25rem; }
+h2 { font-size: 1.15rem; margin: 2rem 0 0.5rem; }
+.version { color: #B7BBD4; margin: 0 0 1.5rem; }
+p, li { margin: 0 0 0.75rem; }
+a { color: #E8B04A; }
+a:hover, a:focus { color: #CF9A38; }
+footer { margin-top: 3rem; padding-bottom: 2rem; border-top: 1px solid #3A4578; color: #B7BBD4; font-size: 0.95rem; }
+footer nav { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; padding-top: 1rem; }
+.carte { background: #1B2347; border: 1px solid #3A4578; border-radius: 14px; padding: 1.25rem; margin: 1.5rem 0; }
+.carte h2 { margin-top: 0; }
+label { display: block; margin: 0.75rem 0 0.25rem; }
+input[type=email], input[type=password] { width: 100%; padding: 0.75rem; font: inherit; color: #F2EADB;
+  background: #11162E; border: 1px solid #6F78A6; border-radius: 12px; }
+.case { display: flex; gap: 0.75rem; align-items: flex-start; margin: 1rem 0; }
+.case input { width: 1.4rem; height: 1.4rem; margin-top: 0.15rem; flex: none; accent-color: #E8B04A; }
+button { font-family: inherit; font-weight: 700; font-size: 1rem; line-height: 1.3; min-height: 48px; padding: 0.75rem 1.25rem; margin: 1rem 0.5rem 0 0;
+  border-radius: 14px; border: 1px solid #E8B04A; cursor: pointer; }
+.principal { background: #E8B04A; color: #11162E; }
+.principal:hover { background: #CF9A38; }
+.principal:disabled { background: #2A3258; border-color: #2A3258; color: #B7BBD4; cursor: not-allowed; }
+.secondaire { background: transparent; color: #E8B04A; }
+.message { min-height: 1.6em; margin-top: 0.75rem; }
+.erreur { color: #FF8A80; }
+.succes { color: #7FD4A6; }
+:focus-visible { outline: 3px solid #E8B04A; outline-offset: 2px; }
+</style>
+</head>
+<body>
+<header><a class="marque" href="https://algoplume.fr/">Algoplume</a></header>
+<main>
+<h1>Ne plus recevoir d’histoires offertes</h1>
+<p>Un lecteur d’Algoplume vous a offert une histoire par email. Si vous ne voulez plus en recevoir, confirmez ci-dessous : plus aucun lecteur ne pourra vous en offrir à cette adresse.</p>
+<noscript><p class="erreur">Cette page a besoin de JavaScript. Sinon, écrivez à <a href="mailto:contact@algoplume.fr">contact@algoplume.fr</a> en joignant l’email reçu.</p></noscript>
+<div id="interactif" class="carte" hidden>
+  <button type="button" id="refuser" class="principal">Ne plus recevoir d’histoires offertes</button>
+  <p id="message" class="message" role="status" aria-live="polite"></p>
+</div>
+<p>Nous gardons seulement une empreinte de votre adresse, pour respecter ce choix. Elle ne permet pas de la lire. Pour toute question : <a href="mailto:contact@algoplume.fr">contact@algoplume.fr</a>. <a href="https://algoplume.fr/confidentialite">Politique de confidentialité</a></p>
+</main>
+<footer>
+  <nav aria-label="Pages légales">
+    <a href="https://algoplume.fr/cgu">Conditions générales</a>
+    <a href="https://algoplume.fr/confidentialite">Confidentialité</a>
+    <a href="https://algoplume.fr/mentions-legales">Mentions légales</a>
+    <a href="https://algoplume.fr/suppression-compte">Supprimer mon compte</a>
+  </nav>
+  <p>Algoplume, édité par APEXUS-BMT SASU.</p>
+</footer>
+<script>
+(function () {
+  "use strict";
+  var URL_OPPOSITION = "https://aumvbmppqbxcbfajsbwq.supabase.co/functions/v1/offert/opposition";
+  var $ = function (id) { return document.getElementById(id); };
+  var jeton = new URLSearchParams(window.location.search).get("jeton") || "";
+  if (window.location.search) { history.replaceState(null, "", window.location.pathname); }
+  function dire(texte, classe) {
+    $("message").textContent = texte;
+    $("message").className = "message" + (classe ? " " + classe : "");
+  }
+  $("interactif").hidden = false;
+  if (!/^[0-9a-f]{64}\.[0-9a-f]{64}$/.test(jeton)) {
+    $("refuser").hidden = true;
+    dire("Ce lien est incomplet. Copiez le lien entier depuis l’email, ou écrivez-nous.", "erreur");
+    return;
+  }
+  $("refuser").addEventListener("click", function () {
+    $("refuser").disabled = true;
+    dire("Enregistrement…");
+    fetch(URL_OPPOSITION, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ jeton: jeton })
+    }).then(function (r) {
+      if (r.ok) {
+        $("refuser").hidden = true;
+        dire("C’est noté. Vous ne recevrez plus d’histoires offertes.", "succes");
+      } else if (r.status === 422) {
+        $("refuser").hidden = true;
+        dire("Ce lien n’est pas valable. Copiez le lien entier depuis l’email, ou écrivez-nous.", "erreur");
+      } else {
+        $("refuser").disabled = false;
+        dire("L’enregistrement n’a pas abouti. Réessayez dans un instant.", "erreur");
+      }
+    }).catch(function () {
+      $("refuser").disabled = false;
+      dire("Connexion impossible. Vérifiez votre réseau et réessayez.", "erreur");
+    });
+  });
+})();
+</script>
+</body>
+</html>
