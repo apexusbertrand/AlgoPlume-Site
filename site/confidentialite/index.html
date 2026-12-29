@@ -47,7 +47,7 @@ button { font-family: inherit; font-weight: 700; font-size: 1rem; line-height: 1
 <header><a class="marque" href="https://algoplume.fr/">Algoplume</a></header>
 <main>
 <h1>Politique de confidentialité</h1>
-<p class="version">Version v5 du 10 décembre 2026</p>
+<p class="version">Version v6 du 13 décembre 2026</p>
 <h2>1. Qui traite vos données</h2>
 <p>Le responsable de traitement est APEXUS-BMT SASU, au capital de 500 €, dont le siège social est à Arras, immatriculée au RCS Arras 944 454 172. Pour toute question sur vos données : <a href="mailto:contact@algoplume.fr">contact@algoplume.fr</a>.</p>
 <p>Cette politique explique ce qu’Algoplume traite, pourquoi, avec qui, combien de temps, et comment exercer vos droits. Elle couvre l’application et la page de suppression du compte sur algoplume.fr.</p>
@@ -56,7 +56,10 @@ button { font-family: inherit; font-weight: 700; font-size: 1rem; line-height: 1
 <p>Profil : votre prénom si vous le donnez (imprimé sur vos PDF), vos genres préférés, votre vitesse de lecture et son calibrage.</p>
 <p>Âge : si vous ouvrez le genre Sensuel ou le réglage Sensualité, la date à laquelle vous avez déclaré être majeur, ou mineur. Votre date de naissance sert seulement à ce calcul : elle n’est jamais conservée.</p>
 <p>Accords : la date et la version de chaque accord ou retrait (conditions, confidentialité, écriture par IA, bibliothèque), et de chaque renonciation au droit de rétractation cochée avant un achat, avec l’offre choisie.</p>
-<p>Nouvelles : les critères choisis et tirés au sort, le thème que vous proposez avec ce qui en a été gardé ou écarté, les textes, leurs dates et leur état (favori, lue, retirée du téléphone), vos trajets enregistrés (nom et critères). N’écrivez pas d’information personnelle dans le thème.</p>
+<p>Nouvelles : les critères choisis et tirés au sort, le thème que vous proposez avec ce qui en a été gardé ou écarté, les textes, leurs dates et leur état (favori, lue, retirée du téléphone), vos trajets enregistrés (nom et critères). N’écrivez pas d’information personnelle dans le thème. Si vous choisissez d’être le personnage principal : l’accord choisi (femme, homme ou neutre), et votre prénom, mis dans l’histoire à sa livraison. Le moteur d’IA écrit avec un prénom de remplacement et ne reçoit jamais le vôtre.</p>
+<p>Programmations : pour chaque trajet programmé, les jours et l’heure de départ, le fuseau horaire du téléphone, l’avance choisie, l’option feuilleton et l’état (active, en pause et pourquoi). Pour un feuilleton, une mémoire de la série (personnages, lieux, fils de l’intrigue) et un résumé de chaque épisode, écrits par le moteur d’IA à partir des épisodes.</p>
+<p>Notifications : si vous les autorisez, le jeton de notification que Google (Firebase Cloud Messaging) attribue à l’app sur votre téléphone, et les types de notification que vous avez coupés. Une notification ne montre jamais le titre ni le genre d’une histoire.</p>
+<p>Histoires offertes : l’adresse email du proche à qui vous offrez une histoire sert à lui envoyer un seul email, puis elle n’est pas gardée. Nous gardons la date, l’histoire, l’état de l’envoi, une forme masquée de l’adresse (par exemple j…@exemple.fr) et une empreinte de l’adresse calculée avec une clé secrète : elle permet de reconnaître l’adresse si elle revient, pas de la lire. Votre prénom figure dans l’email et sur l’histoire reçue. Quand on vous offre une histoire, nous notons le prénom de celui qui vous l’a offerte.</p>
 <p>Lecture et avis : progression, temps de lecture actif, notes et étiquettes, abandons et leur motif, signalements et leur suite.</p>
 <p>Minutes et abonnement : le journal de vos minutes (offertes, versées, réservées, rendues) et l’état de votre abonnement (produit, période, essai, renouvellement), transmis par RevenueCat. Aucune donnée bancaire : Google Play gère le paiement.</p>
 <p>Téléphone : quand la vérification des minutes de bienvenue est active, une empreinte calculée sur votre téléphone à partir de l’identifiant Android propre à l’app, jamais l’identifiant lui-même, et un résumé du verdict Play Integrity de Google (application et appareil reconnus).</p>
@@ -67,39 +70,44 @@ button { font-family: inherit; font-weight: 700; font-size: 1rem; line-height: 1
 <h2>3. Pourquoi, et sur quelle base</h2>
 <p>Fournir le service (compte, écriture, synchronisation entre téléphones, minutes, abonnement, PDF, export) : exécution du contrat.</p>
 <p>Envoyer vos critères et votre thème au modèle d’IA : exécution du contrat, après votre autorisation explicite, que vous pouvez retirer.</p>
+<p>Écrire les histoires programmées et vous prévenir par notification : exécution du contrat.</p>
+<p>Transmettre l’histoire que vous offrez au proche que vous désignez : exécution du contrat avec vous. Garder l’empreinte de son adresse, pour ne rendre les minutes qu’une fois par adresse et respecter son refus de nouveaux envois : intérêt légitime à prévenir les abus et à respecter ce choix. Votre proche est informé dans l’email lui-même, qui contient un lien pour ne plus en recevoir.</p>
 <p>Prouver vos accords : obligation légale.</p>
 <p>Réserver le genre Sensuel et le réglage Sensualité aux adultes : intérêt légitime à protéger les mineurs.</p>
 <p>Sécurité et lutte contre les abus (limites, attestation du téléphone, minutes de bienvenue une seule fois, modération) : intérêt légitime à protéger le service et ses coûts.</p>
 <p>Améliorer les nouvelles et nos consignes d’écriture à partir de statistiques sur les notes, les abandons, les écarts de longueur et l’usage de l’app : intérêt légitime. Vous pouvez vous y opposer.</p>
 <p>Une fois par semaine, un programme propose une nouvelle version de nos consignes d’écriture. Il reçoit des extraits des nouvelles les mieux et les moins bien notées, avec leurs notes, leurs étiquettes et leurs commentaires débarrassés de toute adresse, de tout lien, numéro ou pseudo, sans aucun lien avec un compte. Une personne de l’équipe relit chaque proposition, qui passe d’abord un contrôle de sécurité automatique. Deux versions des consignes peuvent être comparées : chaque nouvelle est alors écrite avec l’une ou l’autre, tirée au hasard. Intérêt légitime, même opposition possible.</p>
 <p>Verser vos nouvelles à la future bibliothèque : votre consentement (case « bibliothèque »), retirable à tout moment.</p>
-<p>Les emails que nous envoyons servent seulement à vérifier votre adresse et à changer votre mot de passe. Aucune prospection.</p>
+<p>Les emails que nous envoyons servent seulement à vérifier votre adresse, à changer votre mot de passe et à transmettre une histoire offerte. Aucune prospection.</p>
 <h2>4. Qui reçoit vos données</h2>
 <p>Nos sous-traitants, liés par contrat et seulement pour ce qui suit :</p>
 <p>Supabase : base de données, comptes et API, sur des serveurs situés dans l’Union européenne.</p>
 <p>n8n Cloud : exécution des appels au modèle d’IA, hébergée dans l’Union européenne. Reçoit nos consignes et les réponses du modèle, jamais votre email ni votre nom.</p>
-<p>Fournisseur du moteur d’IA (États-Unis) : le grand modèle de langage (LLM) qui écrit et relit les nouvelles et propose les nouvelles versions de nos consignes. Il reçoit vos critères, votre thème, nos consignes, le texte en cours et un identifiant technique de commande, et pour les consignes les extraits, notes et commentaires nettoyés décrits plus haut, jamais votre nom, votre email ni votre identifiant de compte. Il n’utilise pas ces données pour entraîner ses modèles.</p>
+<p>Fournisseur du moteur d’IA (États-Unis) : le grand modèle de langage (LLM) qui écrit et relit les nouvelles et propose les nouvelles versions de nos consignes. Il reçoit vos critères, votre thème, nos consignes, le texte en cours et un identifiant technique de commande, pour un feuilleton la mémoire de la série et les résumés des épisodes précédents, et pour les consignes les extraits, notes et commentaires nettoyés décrits plus haut, jamais votre nom, votre email ni votre identifiant de compte. Il n’utilise pas ces données pour entraîner ses modèles.</p>
 <p>RevenueCat (États-Unis) : suivi des abonnements. Reçoit votre identifiant de compte et vos achats.</p>
-<p>Google : Google Play (achats, résiliation, attestation Play Integrity) et Google Sign-In si vous l’utilisez, selon les règles de confidentialité de Google.</p>
-<p>Brevo (France) : envoi des emails de vérification et de mot de passe.</p>
+<p>Google : Google Play (achats, résiliation, attestation Play Integrity), Firebase Cloud Messaging (envoi des notifications : le jeton et un message court, sans titre ni texte d’histoire) et Google Sign-In si vous l’utilisez, selon les règles de confidentialité de Google.</p>
+<p>Brevo (France) : envoi des emails de vérification, de mot de passe et des histoires offertes.</p>
 <p>Les transferts vers les États-Unis sont encadrés par le cadre de protection des données UE–États-Unis (Data Privacy Framework) ou par les clauses contractuelles types de la Commission européenne.</p>
 <p>Sur demande, nous vous donnons l’identité précise de chacun de ces destinataires.</p>
 <p>Pour la modération et la qualité du service, l’équipe d’Algoplume peut consulter les nouvelles, leurs critères et votre thème, avec un identifiant pseudonyme, sans votre email. La modération voit le texte d’une nouvelle signalée et le motif du signalement. Nous ne vendons ni ne louons vos données. Elles peuvent être communiquées à une autorité sur demande légale.</p>
 <h2>5. Combien de temps</h2>
 <p>Tant que votre compte est ouvert.</p>
-<p>Quand vous supprimez votre compte, il est fermé tout de suite et vos données sont gardées 30 jours, pour vous laisser l’annuler. Elles sont ensuite effacées définitivement : profil, accords, minutes, nouvelles, notes, lectures, signalements, exports, événements d’usage et abonnement, chez nous comme chez RevenueCat.</p>
-<p>Exception : les nouvelles écrites pendant votre accord pour la bibliothèque, ni signalées ni retirées par la modération, sont gardées sans plus aucun lien avec vous, avec leurs critères, mais sans le texte de votre thème.</p>
+<p>Quand vous supprimez votre compte, il est fermé tout de suite et vos données sont gardées 30 jours, pour vous laisser l’annuler. Elles sont ensuite effacées définitivement : profil, accords, minutes, nouvelles, notes, lectures, signalements, exports, programmations, jetons de notification, histoires offertes et reçues, événements d’usage et abonnement, chez nous comme chez RevenueCat. Les histoires que vous avez offertes restent à ceux qui les ont reçues, sans votre prénom.</p>
+<p>Exception : les nouvelles écrites pendant votre accord pour la bibliothèque, ni signalées ni retirées par la modération, sont gardées sans plus aucun lien avec vous, avec leurs critères, mais sans le texte de votre thème. Celles où vous êtes le personnage principal, qui portent votre prénom, sont effacées.</p>
 <p>L’empreinte du téléphone qui a reçu des minutes de bienvenue est gardée 3 ans après leur attribution, sans lien avec le compte effacé, pour empêcher les inscriptions en série.</p>
+<p>Un jeton de notification est effacé à la déconnexion du téléphone, ou dès que Google indique qu’il n’est plus valable.</p>
+<p>Histoires offertes : un envoi que personne n’a reçu expire au bout de 90 jours. L’empreinte de l’adresse d’un proche est effacée 3 ans après le dernier envoi, même si votre compte est supprimé avant. Si la personne a refusé les envois, son empreinte est gardée aussi longtemps que nécessaire pour respecter ce refus.</p>
 <p>Événements d’usage de l’app : 13 mois, puis effacés chaque nuit.</p>
 <p>Journaux techniques : 12 mois au plus. Chez le fournisseur du moteur d’IA : la durée limitée prévue par ses conditions, sans entraînement de ses modèles.</p>
 <p>Sur votre téléphone, la bibliothèque est effacée à la déconnexion et à la désinstallation de l’app.</p>
 <h2>6. Vos droits</h2>
-<p>Accès et portabilité : Profil, « Mes données », pour télécharger un fichier JSON de votre compte, de vos accords, de vos minutes, de vos nouvelles et de leurs thèmes, de vos avis et des événements d’usage gardés.</p>
+<p>Accès et portabilité : Profil, « Mes données », pour télécharger un fichier JSON de votre compte, de vos accords, de vos minutes, de vos nouvelles et de leurs thèmes, de vos programmations, des histoires offertes et reçues, de vos avis et des événements d’usage gardés.</p>
 <p>Effacement : Profil, « Supprimer mon compte », ou <a href="https://algoplume.fr/suppression-compte">https://algoplume.fr/suppression-compte</a>.</p>
 <p>Rectification : votre prénom, vos genres et votre vitesse de lecture se modifient dans Profil. Pour le reste, écrivez-nous.</p>
 <p>Retrait du consentement : écriture par IA et bibliothèque, dans Profil. Sans l’accord pour l’IA, aucune nouvelle ne peut être écrite, mais les nouvelles déjà écrites restent lisibles.</p>
 <p>Vous pouvez aussi vous opposer à un traitement fondé sur l’intérêt légitime, demander sa limitation et donner des directives sur le sort de vos données après votre décès.</p>
 <p>Écrivez à <a href="mailto:contact@algoplume.fr">contact@algoplume.fr</a>. Nous répondons sous un mois et ne demandons une pièce d’identité qu’en cas de doute sérieux sur votre identité.</p>
+<p>Si quelqu’un vous a offert une histoire, vous pouvez refuser les envois suivants par le lien de l’email, ou en nous écrivant.</p>
 <p>Vous pouvez adresser une réclamation à la CNIL (<a href="https://www.cnil.fr">www.cnil.fr</a>).</p>
 <h2>7. Sécurité</h2>
 <p>Les échanges sont chiffrés (TLS). Chaque compte ne peut lire que ses propres données, règle vérifiée par des tests automatiques à chaque version. La bibliothèque est chiffrée sur votre téléphone, avec une clé gardée dans le coffre du système. La clé du modèle d’IA n’est ni dans l’app ni dans notre base. Nos journaux ne contiennent ni texte de nouvelle ni email.</p>
